@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI SEO Blog &amp; Content Cluster Generator — Future Interns Task 3</title>
+  <meta name="description" content="Reusable 6-stage AI SEO prompt engineering system and audited 5-article local SEO content cluster for DigiMark Agency (Bangalore), built for Future Interns Task 3." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121931;
+      --surface-2: #182242;
+      --border: #26335d;
+      --text: #e6ecff;
+      --muted: #9aa8d1;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --code-bg: #0d1428;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.65; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 22px; background: rgba(11, 16, 32, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      color: #fff; font-weight: 700; font-size: 13px; padding: 5px 10px; border-radius: 8px;
+      letter-spacing: 0.02em;
+    }
+    .brand h1 { font-size: 16px; margin: 0; font-weight: 700; }
+    .brand span { font-size: 12px; color: var(--muted); display: block; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); background: var(--surface-2); text-decoration: none; }
+    .btn-primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .menu-toggle { display: none; }
+
+    .layout { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 64px); }
+
+    .sidebar {
+      background: var(--surface); border-right: 1px solid var(--border);
+      padding: 18px 14px 36px; overflow-y: auto; max-height: calc(100vh - 64px); position: sticky; top: 64px;
+    }
+    .nav-group { margin-bottom: 18px; }
+    .nav-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); font-weight: 700; padding: 4px 10px 6px;
+    }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; text-align: left; background: transparent; border: 0; color: var(--text);
+      padding: 7px 10px; border-radius: 7px; font-size: 13px; cursor: pointer; font-family: inherit;
+      transition: background 0.12s ease;
+    }
+    .nav-item:hover { background: var(--surface-2); }
+    .nav-item.active { background: rgba(37, 99, 235, 0.22); color: #93c5fd; font-weight: 600; }
+    .pill {
+      font-size: 10px; padding: 2px 6px; border-radius: 999px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .pill.green { color: #6ee7b7; border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.12); }
+
+    .main { padding: 26px 34px 60px; max-width: 1100px; width: 100%; margin: 0 auto; }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(16, 185, 129, 0.10));
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .hero h2 { margin: 0 0 6px; font-size: 22px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 14px; max-width: 720px; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 18px;
+    }
+    .stat-card {
+      background: rgba(11, 16, 32, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .stat-val { font-size: 20px; font-weight: 700; color: #fff; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .quick-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+
+    .doc-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-bottom: 0;
+      border-radius: 14px 14px 0 0; padding: 12px 18px;
+    }
+    .doc-path { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #93c5fd; }
+    .doc-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    .doc-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 0 0 14px 14px;
+      padding: 26px 30px; box-shadow: var(--shadow); overflow-x: auto;
+    }
+
+    .doc-card h1 { font-size: 26px; margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .doc-card h2 { font-size: 20px; margin-top: 28px; color: #bfdbfe; }
+    .doc-card h3 { font-size: 16px; margin-top: 20px; color: #a7f3d0; }
+    .doc-card p, .doc-card li { color: #dbe4ff; font-size: 15px; }
+    .doc-card blockquote {
+      margin: 16px 0; padding: 10px 16px; border-left: 4px solid var(--accent);
+      background: rgba(37, 99, 235, 0.1); border-radius: 0 8px 8px 0;
+    }
+    .doc-card code {
+      font-family: 'JetBrains Mono', monospace; font-size: 13px;
+      background: var(--code-bg); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border);
+    }
+    .doc-card pre {
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; overflow-x: auto;
+    }
+    .doc-card pre code { border: 0; padding: 0; background: transparent; }
+
+    .doc-card table {
+      width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px;
+    }
+    .doc-card th, .doc-card td {
+      border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top;
+    }
+    .doc-card th { background: var(--surface-2); color: #fff; font-weight: 600; }
+    .doc-card tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+
+    .csv-controls {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center;
+    }
+    .csv-input, .csv-select {
+      background: var(--code-bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 13px; font-family: inherit;
+    }
+    .csv-input { min-width: 240px; flex: 1; }
+    .csv-count { font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .menu-toggle { display: inline-flex; }
+      .sidebar {
+        display: none; position: fixed; left: 0; right: 0; top: 61px; bottom: 0; max-height: none; z-index: 45;
+      }
+      .sidebar.open { display: block; }
+      .main { padding: 18px 14px 48px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .doc-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button class="btn menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰ Files</button>
+      <span class="brand-badge">TASK 3</span>
+      <div>
+        <h1>AI SEO Blog &amp; Content Cluster Generator</h1>
+        <span>Future Interns Prompt Engineering Internship &bull; DigiMark Agency (Bangalore)</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" onclick="loadDoc('FINAL_PROJECT_EVALUATION.md')">Evaluation (84/100)</button>
+      <button class="btn" onclick="loadDoc('content/pillar_blog.md')">Pillar Blog</button>
+      <a class="btn btn-primary" href="https://github.com/229003021-spec/FUTURE_PE_03" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-top">
+          <div>
+            <h2>End-to-End SEO Research, Content Cluster &amp; Prompt Engineering System</h2>
+            <p>
+              Explore the complete 10-day deliverable suite for <strong>DigiMark Agency</strong> (BTM 2nd Stage, Bengaluru):
+              market &amp; competitor research, 28-keyword intent analysis, 5-article hub-and-spoke cluster, local SEO strategy,
+              SEO quality audit, and 6 reusable prompt templates.
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-val">10 Days</div><div class="stat-label">Structured Workflow</div></div>
+          <div class="stat-card"><div class="stat-val">1 + 4</div><div class="stat-label">Pillar + Supporting Blogs</div></div>
+          <div class="stat-card"><div class="stat-val">28</div><div class="stat-label">Intent-Mapped Keywords</div></div>
+          <div class="stat-card"><div class="stat-val">6</div><div class="stat-label">Reusable Prompt Templates</div></div>
+          <div class="stat-card"><div class="stat-val">84 / 100</div><div class="stat-label">Strict Project Evaluation</div></div>
+        </div>
+      </section>
+
+      <div class="quick-tabs">
+        <button class="btn" onclick="loadDoc('README.md')">Overview (README)</button>
+        <button class="btn" onclick="loadDoc('content/pillar_blog.md')">Pillar Blog</button>
+        <button class="btn" onclick="loadDoc('content/supporting_blog_1.md')">Spoke 1: Clinic GBP</button>
+        <button class="btn" onclick="loadDoc('content/supporting_blog_2.md')">Spoke 2: SEO vs Ads</button>
+        <button class="btn" onclick="loadDoc('content/supporting_blog_3.md')">Spoke 3: CRO Fixes</button>
+        <button class="btn" onclick="loadDoc('content/supporting_blog_4.md')">Spoke 4: Pricing</button>
+        <button class="btn" onclick="loadDoc('research/keyword_research.csv')">Keyword CSV</button>
+        <button class="btn" onclick="loadDoc('seo_strategy/seo_quality_audit.md')">SEO Audit</button>
+      </div>
+
+      <div class="doc-bar">
+        <span class="doc-path" id="currentPath">README.md</span>
+        <div class="doc-actions">
+          <button class="btn" id="copyBtn" onclick="copyCurrentRaw()">Copy Content</button>
+          <a class="btn" id="githubLink" href="https://github.com/229003021-spec/FUTURE_PE_03/blob/main/README.md" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+
+      <article class="doc-card" id="docContent">
+        <p>Loading document...</p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const NAV_GROUPS = [
+      {
+        title: 'Project Overview & Reports',
+        items: [
+          { label: 'README Overview', path: 'README.md', badge: 'Start' },
+          { label: 'Final Project Report', path: 'FINAL_PROJECT_REPORT.md', badge: 'Day 10' },
+          { label: 'Final Evaluation (84/100)', path: 'FINAL_PROJECT_EVALUATION.md', badge: 'Audited', green: true }
+        ]
+      },
+      {
+        title: 'Content Cluster (content/)',
+        items: [
+          { label: 'Pillar Blog Outline', path: 'content/pillar_blog_outline.md', badge: 'Day 5' },
+          { label: 'Pillar Blog (Complete)', path: 'content/pillar_blog.md', badge: 'Day 6', green: true },
+          { label: 'Spoke 1: Clinic GBP Guide', path: 'content/supporting_blog_1.md', badge: 'Day 7' },
+          { label: 'Spoke 2: SEO vs Google Ads', path: 'content/supporting_blog_2.md', badge: 'Day 7' },
+          { label: 'Spoke 3: Traffic No Leads (CRO)', path: 'content/supporting_blog_3.md', badge: 'Day 8' },
+          { label: 'Spoke 4: Agency Pricing Guide', path: 'content/supporting_blog_4.md', badge: 'Day 8' }
+        ]
+      },
+      {
+        title: 'SEO Strategy & Audit',
+        items: [
+          { label: 'Local SEO Strategy', path: 'seo_strategy/local_seo_strategy.md', badge: 'Day 8' },
+          { label: 'Internal Linking Map', path: 'seo_strategy/internal_linking_map.md', badge: 'Day 9' },
+          { label: 'SEO Quality Audit', path: 'seo_strategy/seo_quality_audit.md', badge: 'Day 9', green: true }
+        ]
+      },
+      {
+        title: 'Reusable Prompts (prompts/)',
+        items: [
+          { label: '01 Business Analysis Prompt', path: 'prompts/01_business_analysis_prompt.md' },
+          { label: '02 Keyword Research Prompt', path: 'prompts/02_keyword_research_prompt.md' },
+          { label: '03 Content Cluster Prompt', path: 'prompts/03_content_cluster_prompt.md' },
+          { label: '04 Pillar Blog Prompt', path: 'prompts/04_pillar_blog_prompt.md' },
+          { label: '05 Supporting Blog Prompt', path: 'prompts/05_supporting_blog_prompt.md' },
+          { label: '06 Local SEO & Links Prompt', path: 'prompts/06_local_seo_internal_linking_prompt.md' },
+          { label: 'Prompt Usage Guide', path: 'prompts/prompt_usage_guide.md', badge: 'Guide' },
+          { label: 'Prompt Testing Report', path: 'prompts/prompt_testing_report.md', badge: 'Tested', green: true }
+        ]
+      },
+      {
+        title: 'Research & Planning (research/)',
+        items: [
+          { label: 'Business Profile', path: 'research/business_profile.md', badge: 'Day 1' },
+          { label: 'Target Audience Analysis', path: 'research/target_audience_analysis.md', badge: 'Day 1' },
+          { label: 'Competitor Analysis', path: 'research/competitor_analysis.md', badge: 'Day 1' },
+          { label: 'SEO Opportunities', path: 'research/seo_opportunities.md', badge: 'Day 1' },
+          { label: 'Keyword Research (CSV)', path: 'research/keyword_research.csv', badge: '28 Rows' },
+          { label: 'Search Intent Analysis', path: 'research/search_intent_analysis.md', badge: 'Day 2' },
+          { label: 'Long-Tail Keywords', path: 'research/long_tail_keywords.md', badge: 'Day 2' },
+          { label: 'Local SEO Keywords', path: 'research/local_seo_keywords.md', badge: 'Day 2' },
+          { label: 'Keyword Prioritization', path: 'research/keyword_prioritization.md', badge: 'Day 2' },
+          { label: 'Content Cluster Strategy', path: 'research/content_cluster_strategy.md', badge: 'Day 3' },
+          { label: 'Content Planning Table (CSV)', path: 'research/content_planning_table.csv', badge: '5 Blogs' },
+          { label: 'Internal Linking Plan', path: 'research/internal_linking_plan.md', badge: 'Day 3' },
+          { label: 'Content Calendar', path: 'research/content_calendar.md', badge: 'Day 3' }
+        ]
+      }
+    ];
+
+    let activePath = 'README.md';
+    let currentRawText = '';
+
+    function buildSidebar() {
+      const sb = document.getElementById('sidebar');
+      sb.innerHTML = NAV_GROUPS.map(group => `
+        <div class="nav-group">
+          <div class="nav-title">${group.title}</div>
+          ${group.items.map(item => `
+            <button class="nav-item ${item.path === activePath ? 'active' : ''}" data-path="${item.path}" onclick="loadDoc('${item.path}')">
+              <span>${item.label}</span>
+              ${item.badge ? `<span class="pill ${item.green ? 'green' : ''}">${item.badge}</span>` : ''}
+            </button>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], val = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i], next = text[i + 1];
+        if (c === '"' && inQuotes && next === '"') { val += '"'; i++; }
+        else if (c === '"') { inQuotes = !inQuotes; }
+        else if (c === ',' && !inQuotes) { row.push(val); val = ''; }
+        else if ((c === '\n' || c === '\r') && !inQuotes) {
+          if (c === '\r' && next === '\n') i++;
+          if (val.length || row.length) { row.push(val); rows.push(row); row = []; val = ''; }
+        } else { val += c; }
+      }
+      if (val.length || row.length) { row.push(val); rows.push(row); }
+      return rows;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function renderCSV(text, path) {
+      const rows = parseCSV(text);
+      if (!rows.length) return '<p>Empty CSV file.</p>';
+      const headers = rows[0];
+      const body = rows.slice(1);
+      const intentIdx = headers.indexOf('Search Intent');
+      const intents = intentIdx >= 0 ? [...new Set(body.map(r => r[intentIdx]).filter(Boolean))] : [];
+
+      const container = document.getElementById('docContent');
+      container.innerHTML = `
+        <h1>${escapeHtml(path)}</h1>
+        <div class="csv-controls">
+          <input class="csv-input" id="csvSearch" type="search" placeholder="Search keywords, services, audiences..." />
+          ${intents.length ? `
+            <select class="csv-select" id="csvIntentFilter">
+              <option value="">All Intents (${body.length})</option>
+              ${intents.map(i => `<option value="${escapeHtml(i)}">${escapeHtml(i)}</option>`).join('')}
+            </select>
+          ` : ''}
+          <span class="csv-count" id="csvCount">Showing ${body.length} of ${body.length} rows</span>
+        </div>
+        <div id="csvTableWrap"></div>
+      `;
+
+      const renderRows = () => {
+        const q = (document.getElementById('csvSearch').value || '').toLowerCase();
+        const intentSel = document.getElementById('csvIntentFilter') ? document.getElementById('csvIntentFilter').value : '';
+        const filtered = body.filter(r => {
+          const matchQ = !q || r.some(cell => String(cell).toLowerCase().includes(q));
+          const matchI = !intentSel || (intentIdx >= 0 && r[intentIdx] === intentSel);
+          return matchQ && matchI;
+        });
+        document.getElementById('csvCount').textContent = `Showing ${filtered.length} of ${body.length} rows`;
+        document.getElementById('csvTableWrap').innerHTML = `
+          <table>
+            <thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${filtered.map(r => `<tr>${headers.map((_, idx) => `<td>${escapeHtml(r[idx] || '')}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        `;
+      };
+
+      document.getElementById('csvSearch').addEventListener('input', renderRows);
+      if (document.getElementById('csvIntentFilter')) {
+        document.getElementById('csvIntentFilter').addEventListener('change', renderRows);
+      }
+      renderRows();
+    }
+
+    function resolveRelativePath(basePath, href) {
+      if (!href || href.startsWith('http://') || href.startsWith('https://') || href.startsWith('#') || href.startsWith('mailto:')) {
+        return null;
+      }
+      const cleanHref = href.split('#')[0];
+      if (!cleanHref.endsWith('.md') && !cleanHref.endsWith('.csv')) return null;
+      const baseParts = basePath.split('/');
+      baseParts.pop();
+      for (const part of cleanHref.split('/')) {
+        if (part === '.' || !part) continue;
+        if (part === '..') baseParts.pop();
+        else baseParts.push(part);
+      }
+      return baseParts.join('/');
+    }
+
+    async function loadDoc(path, pushHash = true) {
+      activePath = path;
+      document.getElementById('currentPath').textContent = path;
+      document.getElementById('githubLink').href = `https://github.com/229003021-spec/FUTURE_PE_03/blob/main/${path}`;
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.path === path);
+      });
+      document.getElementById('sidebar').classList.remove('open');
+
+      if (pushHash) {
+        history.replaceState(null, '', '#' + encodeURIComponent(path));
+      }
+
+      const container = document.getElementById('docContent');
+      container.innerHTML = '<p>Loading <code>' + escapeHtml(path) + '</code>...</p>';
+
+      try {
+        const res = await fetch(path);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        currentRawText = text;
+
+        if (path.endsWith('.csv')) {
+          renderCSV(text, path);
+        } else {
+          container.innerHTML = marked.parse(text);
+          container.querySelectorAll('a').forEach(a => {
+            const target = resolveRelativePath(path, a.getAttribute('href'));
+            if (target) {
+              a.addEventListener('click', (e) => {
+                e.preventDefault();
+                loadDoc(target);
+              });
+            } else if (a.getAttribute('href')?.startsWith('http')) {
+              a.target = '_blank';
+              a.rel = 'noopener';
+            }
+          });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        container.innerHTML = `
+          <h2>Unable to load <code>${escapeHtml(path)}</code></h2>
+          <p>If you opened <code>index.html</code> directly via <code>file://</code>, browser security blocks local <code>fetch()</code> requests. Once hosted on GitHub Pages (or any local HTTP server), all documents load automatically.</p>
+          <p><a href="https://github.com/229003021-spec/FUTURE_PE_03/blob/main/${escapeHtml(path)}" target="_blank" rel="noopener">Open ${escapeHtml(path)} directly on GitHub ↗</a></p>
+        `;
+      }
+    }
+
+    async function copyCurrentRaw() {
+      if (!currentRawText) return;
+      try {
+        await navigator.clipboard.writeText(currentRawText);
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Content'; }, 1600);
+      } catch (_) {}
+    }
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    buildSidebar();
+    const initialHash = location.hash ? decodeURIComponent(location.hash.slice(1)) : 'README.md';
+    loadDoc(initialHash || 'README.md', false);
+  </script>
+</body>
+</html>
